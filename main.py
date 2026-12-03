@@ -28,8 +28,10 @@ def main() -> int:
     os.umask(0o022)
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
+    data = LINE.encode("utf-8")
+    # Binary mode, one write, no newline: the file is the line, nothing else.
     with open(path, "wb") as handle:
-        handle.write(LINE.encode("utf-8"))
+        handle.write(data)
     # The entry file itself must be world-readable (0644). Never chmod
     # /output itself: it is root-owned and chmod there fails with EPERM.
     os.chmod(path, 0o644)
